@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暮云归酒店 · 夜班前台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 登录值班页 -->
+    <section id="screen-login" class="screen active">
+      <div class="panel login-panel">
+        <h1 class="hotel-name">暮云归酒店</h1>
+        <p class="hotel-sub">MUYUNGUI HOTEL · 夜班前台系统</p>
+        <div class="login-meta">
+          <span id="login-date">今夜 22:00 — 次日 06:00</span>
+          <span>天气：夜雨</span>
+        </div>
+        <label>值班工号
+          <input type="text" id="staff-id" placeholder="例如 N-07" autocomplete="off">
+        </label>
+        <label>接班口令
+          <input type="password" id="staff-pass" placeholder="交接本上的四字口令" autocomplete="off">
+        </label>
+        <button id="btn-login" class="btn">登入夜班系统</button>
+        <p class="hint" id="login-hint"></p>
+      </div>
+    </section>
+
+    <!-- 主工作台 -->
+    <section id="screen-desk" class="screen">
+      <header class="desk-header">
+        <div>
+          <h2>前台工作台</h2>
+          <p id="shift-clock">轮次 1 · 22:00 接待中</p>
+        </div>
+        <button id="btn-logout" class="btn ghost">退出值班</button>
+      </header>
+
+      <nav class="desk-nav">
+        <button class="nav-btn active" data-view="register">登记册</button>
+        <button class="nav-btn" data-view="cards">房卡复印件</button>
+        <button class="nav-btn" data-view="menu">夜宵餐单</button>
+        <button class="nav-btn" data-view="monitor">监控截图</button>
+        <button class="nav-btn" data-view="ledger">留言簿</button>
+        <button class="nav-btn" data-view="archive">旧档与来电簿</button>
+        <button class="nav-btn" data-view="pair">物件配对板</button>
+        <button class="nav-btn" data-view="checkout">离店登记</button>
+      </nav>
+
+      <main id="view-area" class="view-area"></main>
+    </section>
+
+    <!-- 结局页 -->
+    <section id="screen-end" class="screen">
+      <div class="panel end-panel">
+        <h2 id="end-title">清晨大堂</h2>
+        <p id="end-text"></p>
+        <button id="btn-restart" class="btn">重新值班</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
