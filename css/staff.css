@@ -43,6 +43,8 @@ body.staff-ui{
 .login-card .field input:focus{border-color:#c9a86a;background:rgba(255,255,255,.08)}
 .login-card .btn{background:#c9a86a;border-color:#c9a86a;color:#16211b;width:100%;margin-top:6px}
 .login-err{color:#d08a7c;font-size:11.5px;min-height:18px;margin-top:6px}
+.login-help{font-size:10.5px;color:#93a08f;line-height:1.8;margin-top:10px}
+.login-help a{color:#c9a86a;border-bottom:1px solid rgba(201,168,106,.35)}
 
 .dash{display:none}
 .dash.on{display:block}
