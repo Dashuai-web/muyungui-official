@@ -1,68 +1,196 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>暮云归酒店 · 夜班前台</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暮云归酒店 · 云岭之上，一宿归云</title>
+<meta name="description" content="暮云归酒店，云岭海拔 1760 米。十八层山景客房，九层大堂，一间留给晚归的人。">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/official.css">
 </head>
-<body>
-  <div id="app">
-    <!-- 登录值班页 -->
-    <section id="screen-login" class="screen active">
-      <div class="panel login-panel">
-        <h1 class="hotel-name">暮云归酒店</h1>
-        <p class="hotel-sub">MUYUNGUI HOTEL · 夜班前台系统</p>
-        <div class="login-meta">
-          <span id="login-date">今夜 22:00 — 次日 06:00</span>
-          <span>天气：夜雨</span>
-        </div>
-        <label>值班工号
-          <input type="text" id="staff-id" placeholder="例如 N-07" autocomplete="off">
-        </label>
-        <label>接班口令
-          <input type="password" id="staff-pass" placeholder="交接本上的四字口令" autocomplete="off">
-        </label>
-        <button id="btn-login" class="btn">登入夜班系统</button>
-        <p class="hint" id="login-hint"></p>
-      </div>
-    </section>
-
-    <!-- 主工作台 -->
-    <section id="screen-desk" class="screen">
-      <header class="desk-header">
-        <div>
-          <h2>前台工作台</h2>
-          <p id="shift-clock">轮次 1 · 22:00 接待中</p>
-        </div>
-        <button id="btn-logout" class="btn ghost">退出值班</button>
-      </header>
-
-      <nav class="desk-nav">
-        <button class="nav-btn active" data-view="register">登记册</button>
-        <button class="nav-btn" data-view="cards">房卡复印件</button>
-        <button class="nav-btn" data-view="menu">夜宵餐单</button>
-        <button class="nav-btn" data-view="monitor">监控截图</button>
-        <button class="nav-btn" data-view="ledger">留言簿</button>
-        <button class="nav-btn" data-view="archive">旧档与来电簿</button>
-        <button class="nav-btn" data-view="pair">物件配对板</button>
-        <button class="nav-btn" data-view="checkout">离店登记</button>
-      </nav>
-
-      <main id="view-area" class="view-area"></main>
-    </section>
-
-    <!-- 结局页 -->
-    <section id="screen-end" class="screen">
-      <div class="panel end-panel">
-        <h2 id="end-title">清晨大堂</h2>
-        <p id="end-text"></p>
-        <button id="btn-restart" class="btn">重新值班</button>
-      </div>
-    </section>
+<body class="official" data-page="home">
+<header class="site-head">
+  <div class="head-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-cn">暮云归</span>
+      <span class="logo-en">MUYUNGUI HOTEL</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="about.html">酒店</a>
+      <a href="rooms.html">客房</a>
+      <a href="dining.html">餐饮</a>
+      <a href="wedding.html">婚宴</a>
+      <a href="news.html">动态</a>
+      <a href="contact.html">联系</a>
+    </nav>
+    <div class="head-actions">
+      <a class="staff-link" href="staff/">员工通道</a>
+      <span class="book-disabled">暂停预订</span>
+    </div>
   </div>
+</header>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="kicker">YUNLING · ALTITUDE 1760M · EST. 1998</div>
+    <h1>云海之上<br>一宿归云</h1>
+    <p>暮云归酒店，云岭山脊。十八层山景客房，九层大堂，一间留给晚归的人。雾季看得见云海，雨夜听得见山。</p>
+    <div class="hero-actions">
+      <a class="btn" href="rooms.html">查看客房</a>
+      <a class="btn ghost" href="about.html">酒店故事</a>
+    </div>
+  </div>
+</section>
+
+<div class="booking" aria-label="预订栏（暂停）">
+  <div class="cell"><span>入住</span><b>2026-10-19</b><small>周日</small></div>
+  <div class="cell"><span>离店</span><b>2026-10-20</b><small>周一</small></div>
+  <div class="cell"><span>房型</span><b>山景大床房</b><small>1 间 · 2 位</small></div>
+  <button class="submit" type="button" disabled>暂停预订</button>
+</div>
+<div class="notice-strip"><b>停业公告</b><span>酒店自 2018 年 10 月起停止接待，2019 年 3 月 12 日正式暂停营业。官网仅保留资料，不接受预订。盘点相关事务请联系云岭资产清算事务所。</span></div>
+
+<section class="section">
+  <div class="section-inner about-band">
+    <div class="img mountain"></div>
+    <div class="about-copy">
+      <div class="kicker">ABOUT MUYUNGUI</div>
+      <h2>从归云栈<br>到暮云归</h2>
+      <p>酒店的前身是清末的驿站「归云栈」，来往马帮在雾里歇脚。1998 年，沈家在原址改建主楼，取名暮云归：暮色里，云归山，人也归。</p>
+      <p>主楼十八层，依山而建，大堂却设在九层。1 到 8 层嵌在山体里，是车库、后厨、机房和员工区；10 到 18 层是客房。十九层是设备夹层，不在任何一张平面图上。</p>
+      <a class="btn ghost" href="about.html">继续读</a>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" style="background:rgba(255,253,247,.45);border-top:1px solid #e6ddcd;border-bottom:1px solid #e6ddcd">
+  <div class="section-inner">
+    <div class="section-head">
+      <div><div class="kicker">ROOMS</div><h2>山景客房</h2></div>
+      <div><p>九十六间客房，全部朝向云岭。雾季的早晨，云会从窗沿漫进来。</p><a href="rooms.html">全部房型 →</a></div>
+    </div>
+    <div class="grid-3">
+      <a class="room-card" href="rooms.html">
+        <div class="img room"></div>
+        <div class="body"><h3>山景大床房</h3><div class="meta">28 ㎡ · 1 张大床 · 2 人</div><p>朝东，看日出和云海。床头有一扇可以推开的小窗。</p><div class="foot"><span>10F–17F</span><b>暂停预订</b></div></div>
+      </a>
+      <a class="room-card" href="rooms.html">
+        <div class="img mountain"></div>
+        <div class="body"><h3>云海套房</h3><div class="meta">58 ㎡ · 1 张大床 · 2 人</div><p>转角两面窗，雾季像住在云里。带一张旧书桌和一盏黄铜台灯。</p><div class="foot"><span>18F</span><b>暂停预订</b></div></div>
+      </a>
+      <a class="room-card" href="rooms.html">
+        <div class="img lobby"></div>
+        <div class="body"><h3>1808 蜜月套房</h3><div class="meta">66 ㎡ · 1 张大床 · 2 人</div><p>十八层唯一一间套房。婚礼那晚，新郎住在这里。</p><div class="foot"><span>18F · 1808</span><b>暂停预订</b></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div><div class="kicker">DINING</div><h2>云顶餐桌</h2></div>
+      <div><p>一间餐厅，一个宴会厅，一位做了二十年的主厨。桂花糕是招牌。</p><a href="dining.html">看菜单 →</a></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="kicker">9F · 云顶餐厅</div><h3>山里的早饭</h3><p>清粥、小菜、热姜茶，和现蒸的桂花糕。雾大的早晨，餐厅会把灯全打开。</p></div>
+      <div class="card"><div class="kicker">18F · 云海宴会厅</div><h3>一百二十人的宴席</h3><p>落地窗正对山脊。婚宴、年会、满月酒，都在这里办过。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wedding-band">
+  <div class="inner">
+    <div class="kicker" style="font-family:var(--mono);font-size:9px;letter-spacing:.32em;color:#d8c49a;margin-bottom:12px">WEDDINGS</div>
+    <h2>在云海之上，<br>办一场婚礼</h2>
+    <p>十八层宴会厅，一百二十个座位，一面朝山的落地窗。雾散的时候，整座云岭都是背景。</p>
+    <a class="btn" href="wedding.html">婚礼方案</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div><div class="kicker">JOURNAL</div><h2>酒店动态</h2></div>
+      <div><a href="news.html">全部动态 →</a></div>
+    </div>
+    <div class="news-list">
+      <a class="news-item" href="news-2026-inventory.html">
+        <span class="date">2026-10-12</span>
+        <div><h3>关于停业资产盘点的公告</h3><p>酒店定于 2026 年 10 月 20 日公开拍卖，盘点工作由云岭资产清算事务所负责。</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="news-item" href="news-2019-closure.html">
+        <span class="date">2019-03-12</span>
+        <div><h3>酒店暂停营业公告</h3><p>因道路中断与设施检修，酒店自即日起暂停营业，恢复时间另行通知。</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="news-item" href="news-2018-wedding.html">
+        <span class="date">2018-10-19</span>
+        <div><h3>周砚先生与沈暮女士婚礼</h3><p>婚礼在十八层云海宴会厅举行，当日云岭有雨。</p></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" style="border-top:1px solid #e6ddcd">
+  <div class="section-inner contact-grid">
+    <div class="contact-block">
+      <div class="kicker" style="font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:#a8864b;margin-bottom:10px">CONTACT</div>
+      <h2>云岭镇云岭路 1 号</h2>
+      <p>从云岭观景台往山上走 2.4 公里，最后两公里是步行道。雾天请提前打电话。</p>
+      <div class="line"><span>电话</span><span>0888-1019（总机）</span></div>
+      <div class="line"><span>前台</span><span>分机 0</span></div>
+      <div class="line"><span>邮件</span><span>front@muyunguihotel.top</span></div>
+      <p style="margin-top:16px"><a class="btn ghost" href="contact.html">联系与交通</a></p>
+    </div>
+    <div class="map-box" aria-label="酒店位置示意图">
+      <div class="road r1"></div><div class="road r2"></div>
+      <div class="pin"></div><div class="label">暮云归酒店</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div class="logo-cn">暮云归</div>
+      <div class="logo-en">MUYUNGUI HOTEL · YUNLING</div>
+      <p>云岭镇云岭路 1 号。海拔 1760 米，主楼十八层，大堂九层。自 2018 年 10 月起停止接待。</p>
+    </div>
+    <div class="foot-col">
+      <h4>酒店</h4>
+      <a href="about.html">酒店故事</a>
+      <a href="rooms.html">客房</a>
+      <a href="dining.html">餐饮</a>
+      <a href="wedding.html">婚宴</a>
+    </div>
+    <div class="foot-col">
+      <h4>信息</h4>
+      <a href="news.html">酒店动态</a>
+      <a href="contact.html">联系与交通</a>
+      <a href="legal.html">法律声明</a>
+      <a href="staff/">员工通道</a>
+    </div>
+    <div class="foot-col">
+      <h4>联系</h4>
+      <p>云南省云岭县云岭镇云岭路 1 号</p>
+      <p>总机 0888-1019</p>
+      <a href="mailto:front@muyunguihotel.top">front@muyunguihotel.top</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 1998–<span id="year">2026</span> 暮云归酒店 · 虚构作品</span>
+    <span><a href="legal.html">法律声明</a> · <a href="staff/">员工通道</a> · <a href="https://dashuai-web.github.io/muyungui-hotel/hub.html" data-site="external" data-path="/hub.html">盘点工作台 ↗</a></span>
+  </div>
+</footer>
+
+<script src="js/sites.js"></script>
+<script src="js/store.js"></script>
+<script src="js/bridge.js"></script>
+<script src="js/official.js"></script>
 </body>
 </html>

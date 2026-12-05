@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>员工通道 · 暮云归酒店</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/staff.css">
+</head>
+<body class="staff-ui">
+
+<header class="staff-head">
+  <div class="staff-brand">
+    <div class="mark">归</div>
+    <div><div class="t">暮云归酒店 · 员工通道</div><div class="s">STAFF PORTAL · 停业盘点专用</div></div>
+  </div>
+  <div class="staff-links">
+    <a href="../index.html">返回官网</a>
+    <a href="https://dashuai-web.github.io/muyungui-hotel/hub.html" data-site="external" data-path="/hub.html">盘点工作台 ↗</a>
+    <button type="button" id="logout">退出</button>
+  </div>
+</header>
+
+<main class="staff-main">
+  <div class="staff-kicker">MUYUNGUI HOTEL · BACK OF HOUSE</div>
+  <h1>员工通道</h1>
+  <p class="staff-sub">酒店自 2018 年 10 月起停止接待，2019 年 3 月正式停业。本系统仅向停业资产盘点人员开放。盘点范围：电梯与楼层、失物招领、住客档案（受限）。</p>
+
+  <section class="login-card" id="login-card">
+    <div class="stamp small">需要授权</div>
+    <h2>盘点授权</h2>
+    <p>请输入盘点人姓名与清算事务所的现场口令。口令在委托邮件里。</p>
+    <form id="staff-login" autocomplete="off">
+      <label class="field"><span>盘点人姓名</span><input id="staff-name" maxlength="20" placeholder="请输入姓名"></label>
+      <label class="field"><span>现场口令</span><input id="staff-code" class="mono" maxlength="12" placeholder="YJ-____"></label>
+      <p class="login-err" id="staff-err"></p>
+      <button class="btn" type="submit">进入后台</button>
+    </form>
+  </section>
+
+  <section class="dash" id="dash">
+    <div class="dash-head">
+      <div>
+        <h2>盘点人：<span id="dash-name">—</span></h2>
+        <p>授权已同步 · 本次盘点仅限停业资产</p>
+      </div>
+      <div class="stamp small">已授权</div>
+    </div>
+
+    <div class="dash-grid">
+      <a class="dash-card" href="elevator.html">
+        <div class="k">A · BUILDING</div>
+        <h3>电梯与楼层</h3>
+        <p>电梯面板、运行日志、复位手册、十九层巡检。</p>
+        <span class="num" id="dash-a">0 / 4</span>
+      </a>
+      <a class="dash-card" href="lostfound.html">
+        <div class="k">C · LOST &amp; FOUND</div>
+        <h3>失物招领</h3>
+        <p>七个抽屉，七件无人认领的物品。</p>
+        <span class="num" id="dash-c">0 / 7</span>
+      </a>
+      <a class="dash-card" href="records.html">
+        <div class="k">B · RECORDS</div>
+        <h3>住客档案</h3>
+        <p>受限。需法院调查令或业主书面同意。</p>
+        <span class="num">权限不足</span>
+      </a>
+      <a class="dash-card" href="https://dashuai-web.github.io/muyungui-hotel/hub.html" data-site="external" data-path="/hub.html" id="dash-hub">
+        <div class="k">EXTERNAL · WORKBENCH</div>
+        <h3>盘点工作台 ↗</h3>
+        <p>线上资产、盘点表与进度。离开本页时使用这个链接，进度会自动带回。</p>
+        <span class="num" id="dash-b">B 0 / 8</span>
+      </a>
+    </div>
+
+    <div class="dash-note">
+      <b>同步说明：</b>酒店官网与盘点工作台分属两个域名。A、C 两部分在本站完成；B 部分在工作台完成。两边通过链接里的盘点状态同步，不需要重复登录。
+    </div>
+
+    <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn ghost" style="border-color:#c9a86a;color:#e8d8b6" href="https://dashuai-web.github.io/muyungui-hotel/report.html" data-site="external" data-path="/report.html">填写盘点表 ↗</a>
+      <a class="btn ghost" style="border-color:rgba(216,196,154,.3);color:#b9c0b2" href="../news-2026-inventory.html">盘点公告</a>
+    </p>
+  </section>
+</main>
+
+<script src="../js/sites.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/bridge.js"></script>
+<script src="../js/staff.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* 员工通道 / 后台 */
+body.staff-ui{
+  background:
+    radial-gradient(900px 500px at 20% 0%,#2b3a31 0%,transparent 60%),
+    radial-gradient(700px 500px at 90% 100%,#1d2a23 0%,transparent 60%),
+    #16211b;
+  color:#e9e2d3;min-height:100vh;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+.staff-head{
+  height:68px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 26px;border-bottom:1px solid rgba(216,196,154,.2);
+  background:rgba(22,33,27,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:30;
+}
+.staff-brand{display:flex;align-items:center;gap:14px}
+.staff-brand .mark{
+  width:34px;height:34px;border:1px solid #c9a86a;color:#c9a86a;
+  display:flex;align-items:center;justify-content:center;font-family:"Songti SC",serif;font-size:15px;
+}
+.staff-brand .t{font-family:"Songti SC","Noto Serif SC",serif;font-size:16px;letter-spacing:.16em}
+.staff-brand .s{font-family:var(--mono);font-size:8px;letter-spacing:.2em;color:#8f9a8c;margin-top:2px}
+.staff-links{display:flex;align-items:center;gap:18px;font-size:11px}
+.staff-links a,.staff-links button{
+  color:#b9c0b2;background:none;border:0;border-bottom:1px solid transparent;
+  padding-bottom:2px;font-size:11px;letter-spacing:.08em;cursor:pointer;
+}
+.staff-links a:hover,.staff-links button:hover{color:#e8d8b6;border-color:#c9a86a}
+
+.staff-main{max-width:980px;margin:0 auto;padding:56px 26px 70px}
+.staff-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.28em;color:#c9a86a}
+.staff-main h1{font-family:"Songti SC","Noto Serif SC",serif;font-size:34px;font-weight:400;letter-spacing:.1em;margin:10px 0 8px}
+.staff-sub{font-size:12.5px;line-height:2;color:#a9b2a5;max-width:620px}
+
+.login-card{
+  max-width:420px;margin:40px 0 0;padding:28px 28px 24px;
+  border:1px solid rgba(216,196,154,.28);background:rgba(233,226,211,.045);
+}
+.login-card .stamp{border-color:#c9a86a;color:#c9a86a;transform:rotate(-2deg);margin-bottom:16px}
+.login-card h2{font-family:"Songti SC","Noto Serif SC",serif;font-size:21px;font-weight:400;letter-spacing:.08em;margin-bottom:6px}
+.login-card p{font-size:11.5px;line-height:1.9;color:#9aa598;margin-bottom:16px}
+.login-card .field > span{color:#9aa598}
+.login-card .field input{background:rgba(255,255,255,.05);border-color:rgba(216,196,154,.3);color:#e9e2d3}
+.login-card .field input:focus{border-color:#c9a86a;background:rgba(255,255,255,.08)}
+.login-card .btn{background:#c9a86a;border-color:#c9a86a;color:#16211b;width:100%;margin-top:6px}
+.login-err{color:#d08a7c;font-size:11.5px;min-height:18px;margin-top:6px}
+
+.dash{display:none}
+.dash.on{display:block}
+.login-card.on{display:block}
+.login-card{display:none}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:1px solid rgba(216,196,154,.2);padding-bottom:18px}
+.dash-head h2{font-family:"Songti SC","Noto Serif SC",serif;font-size:24px;font-weight:400;letter-spacing:.08em}
+.dash-head p{font-size:11px;color:#93a08f;margin-top:4px}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.dash-card{
+  display:block;padding:20px 22px;border:1px solid rgba(216,196,154,.22);
+  background:rgba(233,226,211,.045);transition:.18s;
+}
+.dash-card:hover{border-color:#c9a86a;background:rgba(233,226,211,.08);transform:translateY(-2px)}
+.dash-card .k{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:#c9a86a;margin-bottom:6px}
+.dash-card h3{font-family:"Songti SC","Noto Serif SC",serif;font-size:19px;font-weight:400;letter-spacing:.06em;margin-bottom:4px}
+.dash-card p{font-size:11.5px;line-height:1.8;color:#a9b2a5}
+.dash-card .num{font-family:var(--mono);font-size:10px;color:#c9a86a;margin-top:8px;display:block}
+.dash-card.locked{opacity:.55}
+.dash-card.locked:hover{transform:none;border-color:rgba(216,196,154,.22)}
+
+.dash-note{margin-top:24px;padding:14px 16px;border-left:2px solid #c9a86a;background:rgba(201,168,106,.06);font-size:11.5px;line-height:1.9;color:#b9c0b2}
+.dash-note b{color:#e8d8b6;font-weight:400}
+
+@media (max-width:720px){
+  .staff-head{padding:12px 16px;height:auto;flex-wrap:wrap;gap:10px}
+  .staff-main{padding:34px 16px 50px}
+  .dash-grid{grid-template-columns:1fr}
+  .staff-links{gap:12px;flex-wrap:wrap}
+}

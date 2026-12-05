@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C · 遗留物 · 暮云归酒店</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/act3.css">
+</head>
+<body class="act3">
+
+<header class="act-top3">
+  <div class="act-top-left">
+    <span class="act-code">C</span>
+    <div>
+      <div class="act-kicker">LOST &amp; FOUND / 遗留物</div>
+      <h1>失物招领</h1>
+    </div>
+  </div>
+  <div class="act-top-right">
+    <span class="act-progress" id="act3-progress">0 / 7</span>
+    <a class="act-back" href="index.html">员工后台</a>
+    <a class="act-back" href="https://dashuai-web.github.io/muyungui-hotel/hub.html" data-site="external" data-path="/hub.html">盘点工作台 ↗</a>
+  </div>
+</header>
+
+<main class="lf-main">
+  <section class="lf-intro">
+    <div class="kicker">ROOM B1 · 失物招领柜</div>
+    <h2 class="display">七个抽屉，七件没人认领的东西。</h2>
+    <p>柜子在电梯下面一层，铁门没锁。每个抽屉上有一块铜牌，写着物件名称和发现位置。把东西还给对的人，抽屉才会空。</p>
+    <div class="lf-note">
+      <span class="stamp small">待认领</span>
+      <p>第七格上贴着一张纸条：给来盘点的人。</p>
+    </div>
+  </section>
+
+  <section class="cabinet" id="cabinet"></section>
+
+  <section class="lf-hint">
+    <p><b>怎么还：</b>打开抽屉，看物件、看描述，然后填写「房号 / 位置」和「认领人」。名字和位置都能在第二幕的评价与旧页里找到。</p>
+    <p class="mono">提示：归还顺序不限。第七格要等前六件都还完，并且三幕线索齐全，才会开。</p>
+  </section>
+</main>
+
+<div class="modal-mask" id="modal">
+  <div class="modal obj-modal">
+    <button class="close" type="button" data-close>×</button>
+    <div class="obj-top">
+      <div class="obj-art" id="obj-art"></div>
+      <div class="obj-heading">
+        <div class="kicker" id="obj-en">OBJECT</div>
+        <h3 id="obj-name"></h3>
+        <p class="mono" id="obj-found"></p>
+      </div>
+    </div>
+    <p class="obj-desc" id="obj-desc"></p>
+
+    <div class="return-box" id="return-box">
+      <div class="return-title">归还登记</div>
+      <div class="return-fields">
+        <label class="field"><span>房号 / 位置</span><input id="inp-room" autocomplete="off" placeholder="如 1808 / 后厨 / 19F"></label>
+        <label class="field"><span>认领人 / 经手人</span><input id="inp-owner" autocomplete="off" placeholder="姓名或岗位"></label>
+      </div>
+      <p class="return-err" id="return-err"></p>
+      <button class="btn oxblood" id="btn-return" type="button">确认归还</button>
+    </div>
+
+    <div class="transcript hide" id="transcript">
+      <div class="transcript-head"><span class="mono">口述记录</span><span class="stamp small">已记录</span></div>
+      <div id="transcript-body"></div>
+      <button class="btn" id="btn-report" type="button">去填写盘点表 →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/data-official.js"></script>
+<script src="../js/sites.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/bridge.js"></script>
+<script src="../js/act3.js"></script>
+</body>
+</html>

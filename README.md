@@ -1,50 +1,66 @@
-# 暮云归酒店（MUYUNGUI HOTEL）· 网页 ARG 原型
+# 暮云归酒店 · 官网与员工后台
 
-纯静态网页解谜原型，无后端、无数据库；HTML + CSS + 原生 JS，数据集中在 `js/data.js`，方便后续扩档案字段和页面。
+这是《暮云归酒店 · 盘点》的**酒店域名**站点：酒店官网、酒店介绍、客房、餐饮、婚宴、动态，以及员工通道里的电梯巡检与失物招领。
 
-## 设定
+- 正式域名：`https://muyunguihotel.top`
+- 对应仓库：（部署时）`Dashuai-web/muyungui-official`
+- 外部盘点工作台：`https://dashuai-web.github.io/muyungui-hotel`
 
-玩家临时顶夜班，接管酒店前台系统。酒店每晚按同一套流程迎来客人、又在同一时段离开；翻遍登记册、房卡复印件、餐单、监控截图、留言簿和旧档后，玩家发现七年前一场雨夜入住的最后一间房离店记录始终空白，酒店困在重复的一夜。补全这份离店登记，循环解除。
+## 页面
 
-### 默认拍板项
-- 循环成因：现实向（入住 / 离店记录未闭环），不保留灵异设定。
-- 结局：单一解除循环结局；维持循环作为尾注文字，不做独立分支页。
-- 标题：暮云归酒店。
-
-## 玩法阶段
-1. 登录值班（工号 `N-07`，口令 `归云`）。
-2. 浏览登记册、房卡、餐单、监控、留言簿，对照两轮夜班记录找出 304 异常。
-3. 翻旧档：来电簿、退休员工便签、老招牌、储物间清单。
-4. 物件配对板：现场三件物件对应旧档三件遗留物；全部配对正确解锁离店登记。
-5. 补录房号、姓名、离店时间，提交后进入清晨结局页。
-
-## 目录结构
 ```
-muyungui/
-├── index.html        入口与页面骨架
-├── css/style.css     样式
-├── js/data.js        全部剧情档案数据（扩内容优先改这里）
-├── js/app.js         视图渲染与配对 / 校验逻辑
-└── README.md
+index.html                 酒店首页
+about.html                 酒店故事
+rooms.html                 客房
+dining.html                餐饮
+wedding.html               婚宴
+news.html                  动态
+news-2018-wedding.html     2018 婚礼公告
+news-2019-closure.html     2019 停业公告
+news-2026-inventory.html   2026 盘点公告（链接到外部工作台）
+contact.html               联系与交通
+legal.html                 法律声明
+staff/index.html           员工通道 / 后台
+staff/elevator.html        A 建筑与设备（电梯 / 19 层）
+staff/lostfound.html       C 遗留物（失物柜）
+staff/records.html         住客档案（受限页）
 ```
 
 ## 本地预览
-任意静态服务器即可，例如：
+
+需要同时启动两个站点，跨域链接才能工作：
 
 ```bash
-cd muyungui
-python3 -m http.server 8091
-# 浏览器打开 http://localhost:8091/
+# 终端 1：酒店官网 8091
+cd muyungui-official
+python -m http.server 8091
+
+# 终端 2：外部工作台 8092
+cd muyungui-external
+python -m http.server 8092
 ```
 
-## GitHub Pages 部署要点
-- 仓库需 public（免费账号）；仓库根目录直接放本文件，不要套额外子目录。
-- Settings → Pages → Source 选 `main` 分支根目录。
-- 自定义域名在 Settings → Pages → Custom domain 填写；DNS 按 Pages 要求配置 CNAME / A 记录，证书自动签发后勾选 Enforce HTTPS。
-- 本原型为纯静态，不支持登录接口、数据库、服务端校验；当前登录口令和答案都写在前端 `data.js`。
+打开 `http://localhost:8091/`。
 
-## 待扩展（第二版可选）
-- 学校 / 其他机构占位空页。
-- 更多轮次的留言、录音片段（音频文件放 `assets/`）。
-- 维持循环结局的尾注分支。
-- 档案搜索：按房号、姓名、证件尾号、时间关键字过滤。
+`js/sites.js` 会自动识别 localhost，把两边的链接指向 8091 / 8092；线上则指向 `muyunguihotel.top` 与 `dashuai-web.github.io/muyungui-hotel`。
+
+## 跨域进度
+
+两个站点不同源，localStorage 不共享。`js/bridge.js` 用 URL `#s=` 传递盘点状态：
+
+- 外部工作台点击「建筑与设备 / 遗留物」→ 酒店域名，链接自动带状态。
+- 酒店后台点击「盘点工作台 / 盘点表」→ 外部域名，链接自动带状态。
+- 目标页吸收状态后合并进本机 localStorage，并清掉 URL 里的 `#s=`。
+
+因此离开一侧时请使用页面上的跨域链接，不要手动输入域名，否则进度可能不带过去（本机仍有记录，回到对应站点可继续）。
+
+## 部署
+
+1. 仓库根目录需要 `CNAME`，内容为 `muyunguihotel.top`。
+2. GitHub Pages：Source `main` / 根目录，Custom domain `muyunguihotel.top`，Enforce HTTPS。
+3. `.nojekyll` 保留。
+4. 外部站点单独一个仓库，不要放 `CNAME`。
+
+## 与前作
+
+只共用静态站点技术栈。人物、组织、事件、术语、结局结构、视觉系统均与《江安医药》无关。
