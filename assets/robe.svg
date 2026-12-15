@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 490">
+<defs>
+ <linearGradient id="silk"><stop stop-color="#360c0b"/><stop offset=".12" stop-color="#b22112"/><stop offset=".28" stop-color="#741007"/><stop offset=".36" stop-color="#bf2d19"/><stop offset=".5" stop-color="#770a09"/><stop offset=".65" stop-color="#a92717"/><stop offset=".8" stop-color="#4e0707"/><stop offset=".95" stop-color="#9a120e"/><stop offset="1" stop-color="#6d1212"/></linearGradient>
+ <pattern id="plum" patternUnits="userSpaceOnUse" width="34" height="34"><g stroke="#db994b" fill="none" stroke-width=".9"><circle cx="17" cy="17" r="5"/><path d="M17 12C4 1 2 15 12 17Q-3 32 17 22Q35 36 22 17Q36 6 17 12Z"/><circle cx="1" cy="1" r="3"/></g></pattern>
+ <path id="shape" d="M200 26L158 49 84 70 20 179 59 280 135 246 150 167Q164 214 144 288L117 462Q231 497 365 456L326 252 328 178 363 262 426 259 469 157 408 72 293 31Q237 66 200 26Z"/>
+ <filter id="noise"><feTurbulence baseFrequency=".45" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<use href="#shape" fill="url(#silk)"/><use href="#shape" fill="url(#plum)" opacity=".4"/>
+<path d="M33 189L67 260 125 237 148 170M346 175L377 246 419 241 453 164M124 445Q226 477 355 440M126 438Q248 475 354 430" stroke="#e3964c" fill="none" stroke-width="4"/>
+<path d="M199 31Q266 166 314 130L329 176 288 167 182 44ZM298 29L216 152 229 169 321 42" fill="#550708" stroke="#cd9147" stroke-width="4"/>
+<path d="M131 276L339 270 334 240 148 251Z" fill="#5c0907" stroke="#efa658" stroke-width="3"/>
+<circle cx="234" cy="259" r="21" fill="#93261a" stroke="#d3a457" stroke-width="5"/>
+<path d="M220 251L249 267M223 271L244 247M233 280L222 358 253 356 235 280" fill="#e7b86b" stroke="#fbd696" stroke-width="3"/>
+<use href="#shape" filter="url(#noise)" opacity=".08"/>
+</svg>

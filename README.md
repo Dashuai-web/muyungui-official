@@ -1,66 +1,17 @@
-# 暮云归酒店 · 官网与员工后台
+# 暮云归酒店
 
-这是《暮云归酒店 · 盘点》的**酒店域名**站点：酒店官网、酒店介绍、客房、餐饮、婚宴、动态，以及员工通道里的电梯巡检与失物招领。
+[酒店官网](https://muyunguihotel.top/) · [电子请柬](https://muyunguihotel.top/#invite)
 
-- 正式域名：`https://muyunguihotel.top`
-- 对应仓库：（部署时）`Dashuai-web/muyungui-official`
-- 外部盘点工作台：`https://dashuai-web.github.io/muyungui-hotel`
+虚构的中文网页悬疑游戏。林秋收到姐姐的婚宴请柬，婚礼就在白汀古镇那座重新开门的旧宅里。
 
-## 页面
+游戏含民俗恐怖、死亡、冥婚与短暂惊吓。环境声默认关闭，录音附文字记录。打开请柬后可调整惊吓与动效。游戏没有真实预订、付款、账号注册或电话服务。
 
-```
-index.html                 酒店首页
-about.html                 酒店故事
-rooms.html                 客房
-dining.html                餐饮
-wedding.html               婚宴
-news.html                  动态
-news-2018-wedding.html     2018 婚礼公告
-news-2019-closure.html     2019 停业公告
-news-2026-inventory.html   2026 盘点公告（链接到外部工作台）
-contact.html               联系与交通
-legal.html                 法律声明
-staff/index.html           员工通道 / 后台
-staff/elevator.html        A 建筑与设备（电梯 / 19 层）
-staff/lostfound.html       C 遗留物（失物柜）
-staff/records.html         住客档案（受限页）
-```
+## 进度
 
-## 本地预览
+七章主线，三条夹页支线，五个结局。进度和手记保存在当前浏览器。使用站内的存档菜单导出 JSON 后，可以在另一台设备或浏览器中导入。手记由玩家自行填写，请勿公开自己的存档。
 
-需要同时启动两个站点，跨域链接才能工作：
+## 发布
 
-```bash
-# 终端 1：酒店官网 8091
-cd muyungui-official
-python -m http.server 8091
+这是纯静态网站，直接打开 index.html 即可运行。线上站点由 GitHub Pages 从 main 分支根目录发布。保留 CNAME 与 .nojekyll。各场景以网址片段定位，直接刷新可恢复。旧版入口会转向对应栏目。
 
-# 终端 2：外部工作台 8092
-cd muyungui-external
-python -m http.server 8092
-```
-
-打开 `http://localhost:8091/`。
-
-`js/sites.js` 会自动识别 localhost，把两边的链接指向 8091 / 8092；线上则指向 `muyunguihotel.top` 与 `dashuai-web.github.io/muyungui-hotel`。
-
-## 跨域进度
-
-两个站点不同源，localStorage 不共享。`js/bridge.js` 用 URL `#s=` 传递盘点状态：
-
-- 外部工作台点击「建筑与设备 / 遗留物」→ 酒店域名，链接自动带状态。
-- 酒店后台点击「盘点工作台 / 盘点表」→ 外部域名，链接自动带状态。
-- 目标页吸收状态后合并进本机 localStorage，并清掉 URL 里的 `#s=`。
-
-因此离开一侧时请使用页面上的跨域链接，不要手动输入域名，否则进度可能不带过去（本机仍有记录，回到对应站点可继续）。
-
-## 部署
-
-1. 仓库根目录需要 `CNAME`，内容为 `muyunguihotel.top`。
-2. GitHub Pages：Source `main` / 根目录，Custom domain `muyunguihotel.top`，Enforce HTTPS。
-3. `.nojekyll` 保留。
-4. 外部站点单独一个仓库，不要放 `CNAME`。
-
-## 与前作
-
-只共用静态站点技术栈。人物、组织、事件、术语、结局结构、视觉系统均与《江安医药》无关。
+素材信息见 [credits.txt](credits.txt) 和 [字体许可](assets/OFL.txt)。
